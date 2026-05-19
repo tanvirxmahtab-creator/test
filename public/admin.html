@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SwiftShip - Admin dashboard</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="/">
+        <span class="brand-logo">S</span>
+        <span><span class="b-purple">Swift</span><span class="b-orange">Ship</span></span>
+      </a>
+      <nav class="nav-links">
+        <a href="/">Home</a>
+        <a href="/track.html">Track</a>
+        <a href="/admin.html" class="active">Admin</a>
+        <a class="cta" href="/new-delivery.html">+ New Delivery</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1 class="page-title">Delivery requests</h1>
+    <p class="page-subtitle">
+      All delivery requests submitted through the website are listed here.
+      Update statuses as you process them &mdash; everything is also stored in the Excel sheet.
+    </p>
+
+    <div class="card">
+      <div class="toolbar">
+        <div class="left">
+          <input class="search" id="search" placeholder="Search code, name, location..." />
+          <select id="statusFilter" class="search" style="min-width:160px;">
+            <option value="">All statuses</option>
+            <option>Pending</option>
+            <option>In Transit</option>
+            <option>Delivered</option>
+            <option>Cancelled</option>
+          </select>
+        </div>
+        <div class="right">
+          <button class="btn btn-outline" id="refreshBtn">Refresh</button>
+          <a class="btn btn-primary" href="/api/export">Download Excel</a>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="delivery-table">
+          <thead>
+            <tr>
+              <th>Code</th>
+              <th>Status</th>
+              <th>Sender</th>
+              <th>Product</th>
+              <th>Pickup</th>
+              <th>Receiving</th>
+              <th>Due</th>
+              <th>Submitted</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="rows">
+            <tr><td class="empty" colspan="9">Loading...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    &copy; <span id="year"></span> SwiftShip
+  </footer>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/admin.js"></script>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>

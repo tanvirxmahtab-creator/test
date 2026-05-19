@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SwiftShip - Track a delivery</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="/">
+        <span class="brand-logo">S</span>
+        <span><span class="b-purple">Swift</span><span class="b-orange">Ship</span></span>
+      </a>
+      <nav class="nav-links">
+        <a href="/">Home</a>
+        <a href="/track.html" class="active">Track</a>
+        <a href="/admin.html">Admin</a>
+        <a class="cta" href="/new-delivery.html">+ New Delivery</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1 class="page-title">Track your delivery</h1>
+    <p class="page-subtitle">Enter your SwiftShip tracking code to see the latest status.</p>
+
+    <div class="card">
+      <form class="tracker" id="trackForm">
+        <div class="form-row">
+          <label for="code">Tracking code</label>
+          <input id="code" name="code" placeholder="e.g. SS-7F3K9A2" autocomplete="off" required />
+        </div>
+        <button class="btn btn-primary" type="submit">Track</button>
+      </form>
+
+      <div id="result"></div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    &copy; <span id="year"></span> SwiftShip
+  </footer>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/track.js"></script>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>

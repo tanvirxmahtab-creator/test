@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SwiftShip - Reliable, fast deliveries</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="/">
+        <span class="brand-logo">S</span>
+        <span><span class="b-purple">Swift</span><span class="b-orange">Ship</span></span>
+      </a>
+      <nav class="nav-links">
+        <a href="/">Home</a>
+        <a href="/track.html">Track</a>
+        <a href="/admin.html">Admin</a>
+        <a class="cta" href="/new-delivery.html">+ New Delivery</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <h1>Send anything, anywhere &mdash; <span class="accent">on time, every time.</span></h1>
+      <p>
+        Book a delivery in under a minute. Get a tracking code instantly,
+        and follow your package from pickup to doorstep.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="/new-delivery.html">Request a Delivery</a>
+        <a class="btn btn-ghost" href="/track.html">Track a Package</a>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features">
+      <div class="feature">
+        <div class="icon">&#128230;</div>
+        <h3>Quick booking</h3>
+        <p>Fill a short form with sender, receiver and product details and you're done.</p>
+      </div>
+      <div class="feature">
+        <div class="icon">&#128269;</div>
+        <h3>Live tracking codes</h3>
+        <p>Every request gets a unique SwiftShip tracking code you can look up any time.</p>
+      </div>
+      <div class="feature">
+        <div class="icon">&#128221;</div>
+        <h3>Organized for the operator</h3>
+        <p>All requests land in a clean admin dashboard backed by a real Excel sheet.</p>
+      </div>
+    </section>
+
+    <!-- Quick track -->
+    <section class="card">
+      <h2>Have a tracking code?</h2>
+      <p class="muted">Enter your SwiftShip code to see the latest status of your delivery.</p>
+      <form class="tracker" id="quickTrackForm">
+        <div class="form-row">
+          <label for="quickCode">Tracking code</label>
+          <input id="quickCode" name="code" placeholder="e.g. SS-7F3K9A2" required />
+        </div>
+        <button class="btn btn-primary" type="submit">Track</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">
+    &copy; <span id="year"></span> SwiftShip - Built for fast, reliable deliveries.
+  </footer>
+
+  <script src="/js/common.js"></script>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+    document.getElementById("quickTrackForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const code = document.getElementById("quickCode").value.trim();
+      if (!code) return;
+      window.location.href = `/track.html?code=${encodeURIComponent(code)}`;
+    });
+  </script>
+</body>
+</html>

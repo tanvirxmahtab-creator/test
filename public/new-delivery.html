@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SwiftShip - Request a delivery</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="/">
+        <span class="brand-logo">S</span>
+        <span><span class="b-purple">Swift</span><span class="b-orange">Ship</span></span>
+      </a>
+      <nav class="nav-links">
+        <a href="/">Home</a>
+        <a href="/track.html">Track</a>
+        <a href="/admin.html">Admin</a>
+        <a class="cta active" href="/new-delivery.html">+ New Delivery</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1 class="page-title">Request a new delivery</h1>
+    <p class="page-subtitle">
+      Fill in the details below. You'll receive a tracking code instantly &mdash;
+      keep it safe to look up your delivery later.
+    </p>
+
+    <div class="card">
+      <form id="deliveryForm" novalidate>
+        <div class="form-grid">
+          <div class="form-row">
+            <label for="name">Sender name <span class="req">*</span></label>
+            <input id="name" name="name" placeholder="e.g. Aisha Khan" required />
+          </div>
+          <div class="form-row">
+            <label for="phone">Sender phone</label>
+            <input id="phone" name="phone" placeholder="e.g. +1 555 0123" />
+          </div>
+
+          <div class="form-row">
+            <label for="product">Product / item <span class="req">*</span></label>
+            <input id="product" name="product" placeholder="e.g. Documents, Laptop, Clothing" required />
+          </div>
+          <div class="form-row">
+            <label for="weight">Approx. weight (kg)</label>
+            <input id="weight" name="weight" type="number" min="0" step="0.1" placeholder="e.g. 2.5" />
+          </div>
+
+          <div class="form-row full">
+            <label for="pickup">Pickup / delivery-from location <span class="req">*</span></label>
+            <input id="pickup" name="pickup" placeholder="Street, city, country" required />
+          </div>
+
+          <div class="form-row full">
+            <label for="destination">Receiving location <span class="req">*</span></label>
+            <input id="destination" name="destination" placeholder="Street, city, country" required />
+          </div>
+
+          <div class="form-row">
+            <label for="dueDate">Due date <span class="req">*</span></label>
+            <input id="dueDate" name="dueDate" type="date" required />
+          </div>
+          <div class="form-row">
+            <label for="notes">Special instructions</label>
+            <input id="notes" name="notes" placeholder="e.g. Fragile, deliver after 5pm" />
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button class="btn btn-primary" type="submit" id="submitBtn">Submit request</button>
+          <a class="btn btn-outline" href="/">Cancel</a>
+        </div>
+      </form>
+
+      <div class="receipt" id="receipt" hidden>
+        <div class="receipt-head">
+          <div>
+            <div style="font-size:13px; color:var(--text-soft); text-transform:uppercase; letter-spacing:.5px;">Tracking code</div>
+            <div class="code-display" id="rCode"></div>
+          </div>
+          <span class="pill pill-pending" id="rStatus">Pending</span>
+        </div>
+        <dl class="kv">
+          <dt>Sender</dt><dd id="rName"></dd>
+          <dt>Phone</dt><dd id="rPhone"></dd>
+          <dt>Product</dt><dd id="rProduct"></dd>
+          <dt>Pickup</dt><dd id="rPickup"></dd>
+          <dt>Receiving location</dt><dd id="rDest"></dd>
+          <dt>Due date</dt><dd id="rDue"></dd>
+          <dt>Notes</dt><dd id="rNotes"></dd>
+        </dl>
+        <div class="form-actions">
+          <a class="btn btn-outline" id="rTrackLink" href="#">Track this delivery</a>
+          <a class="btn btn-primary" href="/new-delivery.html">Request another</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    &copy; <span id="year"></span> SwiftShip
+  </footer>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/new-delivery.js"></script>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>
